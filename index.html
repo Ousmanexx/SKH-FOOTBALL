@@ -4,190 +4,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b18">
 <title>SKH 🪄⚽️</title>
-
 <style>
 *{box-sizing:border-box}
-:root{--blue:#43a5ff;--pink:#ff63c8}
-body{
- margin:0;min-height:100vh;
- background:radial-gradient(ellipse at 50% -10%,#244b85,#101a35 40%,#050812 85%);
- color:white;font-family:Arial,sans-serif
-}
-header{text-align:center;padding:35px 16px 20px}
-.kicker{color:var(--pink);font-weight:bold;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(42px,12vw,64px);margin:15px 0;color:var(--blue)}
-.slogan{letter-spacing:3px;font-weight:bold;font-size:12px}
-.season{color:#aab8d2;font-size:13px;margin-top:12px}
-main{width:min(92%,480px);margin:0 auto 35px}
-.section-title{font-size:12px;color:#aab8d2;letter-spacing:2px;margin:12px 4px}
-.menu{display:grid;gap:11px}
-button{font:inherit;cursor:pointer}
-.menu button,.action{
- width:100%;padding:17px 16px;border:1px solid #347ac5;
- border-radius:13px;background:linear-gradient(110deg,#142747,#10182d);
- color:white;font-weight:bold;text-align:left
-}
-.menu button span{float:right;color:var(--pink)}
-.menu button:hover,.action:hover{border-color:var(--pink);background:#1b2b4d}
-.panel{
- display:none;margin-top:18px;padding:20px;
- border:1px solid #34517e;border-radius:16px;background:#0d162a
-}
+body{margin:0;background:radial-gradient(circle at top,#244b85,#050812 75%);color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 12px}
+h1{font-size:48px;color:#55aaff;margin:12px}
+h2{color:#ff65c5}
+p{color:#c5cde0;line-height:1.5}
+main{width:92%;max-width:480px;margin:auto}
+.menu{display:grid;gap:10px}
+button{padding:16px;border:1px solid #438cff;border-radius:12px;background:#111c35;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#263e70}
+.panel{display:none;margin:18px 0;padding:18px;border:1px solid #34517e;border-radius:15px;background:#0d162a}
 .panel.active{display:block}
-.panel h2{color:var(--pink);margin-top:0}
-.panel p{color:#c1cce0;line-height:1.5;font-size:14px}
-label{display:block;text-align:left;color:#cbd7ee;font-size:13px;margin:15px 0 6px}
-input,select{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #526b91;background:#080f20;color:white;font-size:16px
-}
-.action{margin-top:14px;text-align:center;background:linear-gradient(100deg,#14539a,#6d286b)}
-.status{color:#80c5ff;font-size:13px;min-height:20px;margin-top:12px}
-footer{text-align:center;color:#71809d;font-size:11px;padding:0 12px 25px}
+label{display:block;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border-radius:8px;background:#080f20;color:white;border:1px solid #526b91}
+.status{color:#80c5ff;margin-top:12px}
+.team{background:#101a31;padding:15px;border-radius:14px;text-align:center;margin:12px 0;line-height:2}
+.player{display:inline-block;background:#1c3154;border:1px solid #438cff;border-radius:8px;padding:5px 9px;margin:3px}
+.subs{text-align:left;line-height:2.2}
+footer{text-align:center;color:#71809d;font-size:12px;padding:25px}
 </style>
 </head>
-
 <body>
 <header>
- <div class="kicker">⚡ BIENVENUE DANS</div>
- <h1>SKH 🪄⚽️</h1>
- <div class="slogan">ENSEMBLE PLUS FORT.</div>
- <div class="season">SAISON 2026 / 2027</div>
+<div>⚡ BIENVENUE DANS</div>
+<h1>SKH 🪄⚽️</h1>
+<strong>ENSEMBLE PLUS FORT.</strong>
+<p>SAISON 2026 / 2027</p>
 </header>
 
 <main>
- <div class="section-title">CHOISIS TON MODE</div>
+<div class="menu">
+<button onclick="ouvrir('manager')">👔 CARRIÈRE MANAGER</button>
+<button onclick="ouvrir('joueur')">⚽ CARRIÈRE JOUEUR</button>
+<button onclick="ouvrir('club')">🏆 MON CLUB</button>
+<button onclick="ouvrir('match')">🎮 MATCH RAPIDE</button>
+<button onclick="ouvrir('settings')">⚙️ PARAMÈTRES</button>
+</div>
 
- <nav class="menu">
-  <button onclick="ouvrir('manager')">👔 CARRIÈRE MANAGER <span>›</span></button>
-  <button onclick="ouvrir('joueur')">⚽ CARRIÈRE JOUEUR <span>›</span></button>
-  <button onclick="ouvrir('club')">🏆 MON CLUB <span>›</span></button>
-  <button onclick="ouvrir('match')">🎮 MATCH RAPIDE <span>›</span></button>
-  <button onclick="ouvrir('settings')">⚙️ PARAMÈTRES <span>›</span></button>
- </nav>
+<section id="manager" class="panel">
+<h2>Carrière Manager</h2>
+<p>Construis ton club et mène ton équipe vers les trophées.</p>
+<label>Nom de la sauvegarde</label>
+<input id="managerName" placeholder="Ma carrière manager">
+<label>Nom du club</label>
+<input id="managerClub" placeholder="SKH FC">
+<button onclick="creer('manager')">CRÉER LA CARRIÈRE</button>
+<div class="status" id="managerStatus"></div>
+</section>
 
- <section id="manager" class="panel">
-  <h2>Carrière Manager</h2>
-  <p>Construis ton club, gère ton effectif et mène ton équipe vers les trophées.</p>
-  <label for="managerName">Nom de ta sauvegarde</label>
-  <input id="managerName" maxlength="24" placeholder="Ma carrière manager">
-  <label for="managerClub">Nom du club</label>
-  <input id="managerClub" maxlength="24" placeholder="SKH FC">
-  <button class="action" onclick="creerCarriere('manager')">CRÉER LA CARRIÈRE</button>
-  <div class="status" id="managerStatus"></div>
- </section>
+<section id="joueur" class="panel">
+<h2>Carrière Joueur</h2>
+<p>Crée ton joueur et progresse jusqu'au sommet.</p>
+<label>Nom du joueur</label>
+<input id="playerName" placeholder="Nom du joueur">
+<label>Poste</label>
+<select id="position">
+<option>BU</option><option>AG</option><option>AD</option>
+<option>MOC</option><option>MC</option><option>DC</option><option>GB</option>
+</select>
+<button onclick="creer('joueur')">CRÉER LE JOUEUR</button>
+<div class="status" id="joueurStatus"></div>
+</section>
 
- <section id="joueur" class="panel">
-  <h2>Carrière Joueur</h2>
-  <p>Crée ton joueur, progresse à l'entraînement et gagne ta place dans l'équipe.</p>
-  <label for="playerName">Nom du joueur</label>
-  <input id="playerName" maxlength="24" placeholder="Ton nom de joueur">
-  <label for="playerPosition">Poste de départ</label>
-  <select id="playerPosition">
-   <option>BU</option><option>AG</option><option>AD</option>
-   <option>MOC</option><option>MC</option><option>DC</option><option>GB</option>
-  </select>
-  <button class="action" onclick="creerCarriere('joueur')">CRÉER LE JOUEUR</button>
-  <div class="status" id="joueurStatus"></div>
- </section>
+<section id="club" class="panel">
+<h2>🏆 MON CLUB — SKH FC</h2>
+<p>FORMATION OFFICIELLE : 3-5-2</p>
 
- <section id="club" class="panel">
-  <h2>Mon Club</h2>
-  <p><strong>SKH FC</strong></p>
-  <p>Identité : bleu, rose, noir et gris.</p>
-  <p>Devise : ENSEMBLE PLUS FORT.</p>
-  <p>Effectif, maillots officiels, stade et gestion du club seront réunis dans cet espace.</p>
-  <div class="status">Espace club — première version de l'interface.</div>
- </section>
+<div class="team">
+<strong>ATTAQUANTS</strong><br>
+<span class="player">WALKER #9</span>
+<span class="player">KYLIAN #11</span><br><br>
 
- <section id="match" class="panel">
-  <h2>Match rapide</h2>
-  <p>Prépare un match amical. Le match 3D complet sera développé dans une étape suivante.</p>
-  <label for="opponent">Adversaire</label>
-  <select id="opponent">
-   <option>Équipe surprise</option>
-   <option>Paris</option>
-   <option>Madrid</option>
-   <option>Londres</option>
-  </select>
-  <label for="difficulty">Difficulté</label>
-  <select id="difficulty">
-   <option>Simulation</option>
-   <option>Personnalisée</option>
-  </select>
-  <button class="action" onclick="validerMatch()">VALIDER LE MATCH</button>
-  <div class="status" id="matchStatus"></div>
- </section>
+<strong>MILIEU</strong><br>
+<span class="player">FÉLIX #6</span>
+<span class="player">ZAKARIA #8</span>
+<span class="player">ARAUJO #10</span><br><br>
 
- <section id="settings" class="panel">
-  <h2>Paramètres</h2>
-  <label for="camera">Caméra</label>
-  <select id="camera"><option>TV</option><option>Rapprochée</option></select>
-  <label for="commentary">Commentaires</label>
-  <select id="commentary"><option>Immersifs</option><option>Classiques</option></select>
-  <label for="saveMode">Sauvegarde</label>
-  <select id="saveMode"><option>Automatique</option><option>Manuelle</option></select>
-  <button class="action" onclick="sauverOptions()">ENREGISTRER LES OPTIONS</button>
-  <div class="status" id="settingsStatus"></div>
- </section>
+<strong>PISTONS</strong><br>
+<span class="player">SAKHO #7 (C)</span>
+<span class="player">RODRYGO #3</span><br><br>
+
+<strong>DÉFENSE</strong><br>
+<span class="player">FOFANA #4</span>
+<span class="player">DAVIS #2</span>
+<span class="player">KONATÉ #5</span><br><br>
+
+<strong>GARDIEN</strong><br>
+<span class="player">MENDY #1</span>
+</div>
+
+<h2>🔄 LES 7 REMPLAÇANTS</h2>
+<div class="team subs">
+#12 YANIS — GB<br>
+#13 AMADOU — MDC<br>
+#14 ILYES — MC<br>
+#15 NASSIM — MG<br>
+#16 ISMAËL — MOC<br>
+#17 RAYAN — BU<br>
+#18 DASILVA — AD
+</div>
+
+<p>🔵 Bleu · 🩷 Rose · ⚫ Noir · Gris</p>
+<div class="status">11 titulaires + 7 remplaçants — SKH FC</div>
+</section>
+
+<section id="match" class="panel">
+<h2>Match rapide</h2>
+<p>Prépare ton prochain match.</p>
+<label>Adversaire</label>
+<select id="opponent">
+<option>Équipe surprise</option>
+<option>Paris</option>
+<option>Madrid</option>
+<option>Londres</option>
+</select>
+<button onclick="document.getElementById('matchStatus').textContent='Match configuré contre '+document.getElementById('opponent').value">VALIDER LE MATCH</button>
+<div class="status" id="matchStatus"></div>
+</section>
+
+<section id="settings" class="panel">
+<h2>Paramètres</h2>
+<label>Caméra</label>
+<select id="camera"><option>TV</option><option>Rapprochée</option></select>
+<label>Commentaires</label>
+<select id="commentary"><option>Immersifs</option><option>Classiques</option></select>
+<button onclick="sauverOptions()">ENREGISTRER</button>
+<div class="status" id="settingsStatus"></div>
+</section>
 </main>
 
-<footer>SKH 🪄⚽️ · Prototype en développement</footer>
+<footer>SKH 🪄⚽️ — Prototype en développement</footer>
 
 <script>
 function ouvrir(id){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
- const panel=document.getElementById(id);
- if(panel){
-  panel.classList.add('active');
-  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
- }
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
-
-function creerCarriere(type){
- const manager=type==='manager';
- const name=document.getElementById(manager?'managerName':'playerName').value.trim();
- const status=document.getElementById(type+'Status');
-
- if(!name){
-  status.textContent=manager?'Entre un nom pour ta sauvegarde.':'Entre le nom de ton joueur.';
-  return;
- }
-
- const data=manager
-  ?{type:'manager',save:name,club:document.getElementById('managerClub').value.trim()||'SKH FC'}
-  :{type:'joueur',player:name,position:document.getElementById('playerPosition').value};
-
- try{
-  localStorage.setItem('skh_'+type,JSON.stringify(data));
-  status.textContent='Profil créé et sauvegardé sur cet appareil.';
- }catch(e){
-  status.textContent='Profil préparé. Sauvegarde locale indisponible.';
- }
+function creer(type){
+let manager=type==='manager';
+let name=document.getElementById(manager?'managerName':'playerName').value.trim();
+let status=document.getElementById(type+'Status');
+if(!name){status.textContent='Entre un nom avant de continuer.';return;}
+let data=manager?
+{nom:name,club:document.getElementById('managerClub').value||'SKH FC'}:
+{nom:name,poste:document.getElementById('position').value};
+try{localStorage.setItem('skh_'+type,JSON.stringify(data));status.textContent='Profil sauvegardé sur cet appareil.';}
+catch(e){status.textContent='Profil créé.';}
 }
-
-function validerMatch(){
- const opponent=document.getElementById('opponent').value;
- document.getElementById('matchStatus').textContent=
- 'Match configuré : SKH FC contre '+opponent+'.';
-}
-
 function sauverOptions(){
- const data={
-  camera:document.getElementById('camera').value,
-  commentary:document.getElementById('commentary').value,
-  saveMode:document.getElementById('saveMode').value
- };
- try{
-  localStorage.setItem('skh_options',JSON.stringify(data));
-  document.getElementById('settingsStatus').textContent='Options enregistrées sur cet appareil.';
- }catch(e){
-  document.getElementById('settingsStatus').textContent='Options sélectionnées.';
- }
+let data={camera:document.getElementById('camera').value,commentary:document.getElementById('commentary').value};
+try{localStorage.setItem('skh_options',JSON.stringify(data));document.getElementById('settingsStatus').textContent='Options enregistrées.';}
+catch(e){document.getElementById('settingsStatus').textContent='Options sélectionnées.';}
 }
 </script>
 </body>
 </html>
-
