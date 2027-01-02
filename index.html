@@ -1,34 +1,244 @@
 
-<div class="team">
-<strong>ATTAQUANTS</strong><br>
-<span class="player">#9 WALKER — BU — GEN 79</span>
-<span class="player">#11 KYLIAN — BU — GEN 79</span><br><br>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKH 🪄⚽️</title>
 
-<strong>MILIEU</strong><br>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at top,#172b55,#050812 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{padding:30px 12px}
+h1{color:#55aaff;font-size:42px}
+h2{color:#ff65c5}
+p{color:#c5cde0}
+.menu,.panel{
+ width:min(92%,600px);
+ margin:20px auto;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin:7px 0;
+ border:1px solid #438cff;
+ border-radius:12px;
+ background:#111c35;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#263e70}
+.panel{
+ display:none;
+ padding:18px;
+ background:#101a30;
+ border:1px solid #438cff;
+ border-radius:15px;
+}
+.player{
+ display:inline-block;
+ background:#24395e;
+ border:1px solid #438cff;
+ border-radius:8px;
+ padding:9px;
+ margin:4px;
+ font-size:13px;
+}
+.player-card{
+ max-width:360px;
+ margin:25px auto;
+ padding:22px;
+ border:2px solid #438cff;
+ border-radius:18px;
+ background:linear-gradient(145deg,#172b55,#090d19);
+}
+.player-card h1{color:#ff65c5;font-size:38px}
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.stats span{
+ padding:12px;
+ background:#24395e;
+ border-radius:9px;
+}
+.stats b{color:#ff80d0}
+input,select{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border-radius:8px;
+ border:1px solid #438cff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>⚡ BIENVENUE DANS</h2>
+<h1>SKH 🪄⚽️</h1>
+<p>ENSEMBLE PLUS FORT.</p>
+<p>SAISON 2026 / 2027</p>
+</header>
+
+<div class="menu">
+<button onclick="ouvrir('manager')">👔 CARRIÈRE MANAGER</button>
+<button onclick="ouvrir('joueur')">⚽ CARRIÈRE JOUEUR</button>
+<button onclick="ouvrir('club')">🏆 MON CLUB</button>
+<button onclick="ouvrir('match')">🎮 MATCH RAPIDE</button>
+<button onclick="ouvrir('parametres')">⚙️ PARAMÈTRES</button>
+</div>
+
+<section id="manager" class="panel">
+<h2>👔 CARRIÈRE MANAGER</h2>
+<input id="nomManager" placeholder="Nom du manager">
+<input id="nomClub" placeholder="Nom du club">
+<button onclick="sauverManager()">Créer ma carrière</button>
+<p id="managerMessage"></p>
+</section>
+
+<section id="joueur" class="panel">
+<h2>⚽ CARRIÈRE JOUEUR</h2>
+<input id="nomJoueur" placeholder="Nom du joueur">
+<select id="posteJoueur">
+<option>BU</option>
+<option>AD</option>
+<option>AG</option>
+<option>MC</option>
+<option>MOC</option>
+<option>DC</option>
+<option>GB</option>
+</select>
+<button onclick="sauverJoueur()">Créer mon joueur</button>
+<p id="joueurMessage"></p>
+</section>
+
+<section id="club" class="panel">
+<h2>🏆 SKH FC — FORMATION 3-5-2</h2>
+
+<h3>ATTAQUANTS</h3>
+<span class="player">#9 WALKER — BU — GEN 79</span>
+<span class="player">#11 KYLIAN — BU — GEN 79</span>
+
+<h3>MILIEU</h3>
 <span class="player">#6 FÉLIX — MC — GEN 79</span>
 <span class="player">#8 ZAKARIA — MC — GEN 79</span>
-<span class="player">#10 ARAUJO — MC — GEN 79</span><br><br>
+<span class="player">#10 ARAUJO — MC — GEN 79</span>
 
-<strong>PISTONS</strong><br>
+<h3>PISTONS</h3>
 <span class="player">#7 SAKHO — Piston gauche — GEN 79 (C)</span>
-<span class="player">#3 RODRYGO — Piston droit — GEN 79</span><br><br>
+<span class="player">#3 RODRYGO — Piston droit — GEN 79</span>
 
-<strong>DÉFENSE</strong><br>
+<h3>DÉFENSE</h3>
 <span class="player">#4 FOFANA — DC — GEN 79</span>
 <span class="player">#2 DAVIS — DC — GEN 79</span>
-<span class="player">#5 KONATÉ — DC — GEN 79</span><br><br>
+<span class="player">#5 KONATÉ — DC — GEN 79</span>
 
-<strong>GARDIEN</strong><br>
+<h3>GARDIEN</h3>
 <span class="player">#1 MENDY — GB — GEN 79</span>
-</div>
 
 <h2>🔄 LES 7 REMPLAÇANTS</h2>
-<div class="team subs">
-#12 YANIS — GB — GEN 79<br>
-#13 AMADOU — MDC — GEN 79<br>
-#14 ILYES — MC — GEN 79<br>
-#15 NASSIM — MG — GEN 79<br>
-#16 ISMAËL — MOC — GEN 79<br>
-#17 RAYAN — BU — GEN 79<br>
-#18 DASILVA — AD — GEN 79
+<span class="player">#12 YANIS — GB — GEN 79</span>
+<span class="player">#13 AMADOU — MDC — GEN 79</span>
+<span class="player">#14 ILYES — MC — GEN 79</span>
+<span class="player">#15 NASSIM — MG — GEN 79</span>
+<span class="player">#16 ISMAËL — MOC — GEN 79</span>
+<span class="player">#17 RAYAN — BU — GEN 79</span>
+<span class="player">#18 DASILVA — AD — GEN 79</span>
+
+<h2>⭐ CARTE INDIVIDUELLE</h2>
+
+<div class="player-card">
+<h2>SAKHO</h2>
+<h1>79 GEN</h1>
+<p>#7 — PISTON GAUCHE</p>
+<p>CAPITAINE — SKH FC</p>
+<hr>
+<div class="stats">
+<span>RAP <b>94</b></span>
+<span>ACC <b>93</b></span>
+<span>END <b>96</b></span>
+<span>CON <b>88</b></span>
+<span>PAS <b>87</b></span>
+<span>TAC <b>88</b></span>
 </div>
+<p>Centres : 90</p>
+<p>Interceptions : 86</p>
+<p>Potentiel : 95</p>
+<p>Mauvais pied : ★★★★★</p>
+</div>
+</section>
+
+<section id="match" class="panel">
+<h2>🎮 MATCH RAPIDE</h2>
+<input id="adversaire" placeholder="Nom de l'adversaire">
+<button onclick="lancerMatch()">Lancer le match</button>
+<p id="matchMessage"></p>
+</section>
+
+<section id="parametres" class="panel">
+<h2>⚙️ PARAMÈTRES</h2>
+<p>Caméra</p>
+<select>
+<option>TV</option>
+<option>Rapprochée</option>
+</select>
+<p>Commentaires</p>
+<select>
+<option>Classiques</option>
+<option>Immersifs</option>
+</select>
+<p>Difficulté</p>
+<select>
+<option>Simulation</option>
+<option>Personnalisée</option>
+</select>
+</section>
+
+<script>
+function ouvrir(id){
+ document.querySelectorAll('.panel').forEach(p=>{
+  p.style.display='none';
+ });
+ document.getElementById(id).style.display='block';
+ window.scrollTo(0,document.getElementById(id).offsetTop);
+}
+
+function sauverManager(){
+ const nom=document.getElementById('nomManager').value;
+ const club=document.getElementById('nomClub').value;
+ localStorage.setItem('skh_manager',nom);
+ localStorage.setItem('skh_club',club);
+ document.getElementById('managerMessage').textContent=
+ 'Carrière enregistrée !';
+}
+
+function sauverJoueur(){
+ const nom=document.getElementById('nomJoueur').value;
+ const poste=document.getElementById('posteJoueur').value;
+ localStorage.setItem('skh_joueur',nom);
+ localStorage.setItem('skh_poste',poste);
+ document.getElementById('joueurMessage').textContent=
+ 'Joueur créé !';
+}
+
+function lancerMatch(){
+ const adversaire=document.getElementById('adversaire').value;
+ document.getElementById('matchMessage').textContent=
+ 'Match SKH FC contre '+(adversaire || 'adversaire à définir')+' sélectionné !';
+}
+</script>
+
+</body>
+</html>
+
