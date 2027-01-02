@@ -1,102 +1,35 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKH 🪄⚽️</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#244b85,#050812 75%);color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:30px 12px}
-h1{font-size:48px;color:#55aaff;margin:12px}
-h2{color:#ff65c5}
-p{color:#c5cde0;line-height:1.5}
-main{width:92%;max-width:480px;margin:auto}
-.menu{display:grid;gap:10px}
-button{padding:16px;border:1px solid #438cff;border-radius:12px;background:#111c35;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:hover{background:#263e70}
-.panel{display:none;margin:18px 0;padding:18px;border:1px solid #34517e;border-radius:15px;background:#0d162a}
-.panel.active{display:block}
-label{display:block;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border-radius:8px;background:#080f20;color:white;border:1px solid #526b91}
-.status{color:#80c5ff;margin-top:12px}
-.team{background:#101a31;padding:15px;border-radius:14px;text-align:center;margin:12px 0;line-height:2}
-.player{display:inline-block;background:#1c3154;border:1px solid #438cff;border-radius:8px;padding:5px 9px;margin:3px}
-.subs{text-align:left;line-height:2.2}
-footer{text-align:center;color:#71809d;font-size:12px;padding:25px}
-</style>
-</head>
-<body>
-<header>
-<div>⚡ BIENVENUE DANS</div>
-<h1>SKH 🪄⚽️</h1>
-<strong>ENSEMBLE PLUS FORT.</strong>
-<p>SAISON 2026 / 2027</p>
-</header>
-
-<main>
-<div class="menu">
-<button onclick="ouvrir('manager')">👔 CARRIÈRE MANAGER</button>
-<button onclick="ouvrir('joueur')">⚽ CARRIÈRE JOUEUR</button>
-<button onclick="ouvrir('club')">🏆 MON CLUB</button>
-<button onclick="ouvrir('match')">🎮 MATCH RAPIDE</button>
-<button onclick="ouvrir('settings')">⚙️ PARAMÈTRES</button>
-</div>
-
-<section id="manager" class="panel">
-<h2>Carrière Manager</h2>
-<p>Construis ton club et mène ton équipe vers les trophées.</p>
-<label>Nom de la sauvegarde</label>
-<input id="managerName" placeholder="Ma carrière manager">
-<label>Nom du club</label>
-<input id="managerClub" placeholder="SKH FC">
-<button onclick="creer('manager')">CRÉER LA CARRIÈRE</button>
-<div class="status" id="managerStatus"></div>
-</section>
-
-<section id="joueur" class="panel">
-<h2>Carrière Joueur</h2>
-<p>Crée ton joueur et progresse jusqu'au sommet.</p>
-<label>Nom du joueur</label>
-<input id="playerName" placeholder="Nom du joueur">
-<label>Poste</label>
-<select id="position">
-<option>BU</option><option>AG</option><option>AD</option>
-<option>MOC</option><option>MC</option><option>DC</option><option>GB</option>
-</select>
-<button onclick="creer('joueur')">CRÉER LE JOUEUR</button>
-<div class="status" id="joueurStatus"></div>
-</section>
-
 <section id="club" class="panel">
-<h2>🏆 MON CLUB — SKH FC</h2>
-<p>FORMATION OFFICIELLE : 3-5-2</p>
+<h2>🏆 SKH FC — FORMATION 3-5-2</h2>
 
-<div class="team">
-<strong>ATTAQUANTS</strong><br>
-<span class="player">WALKER #9</span>
-<span class="player">KYLIAN #11</span><br><br>
+<div style="background:#176b3b;border:3px solid white;border-radius:12px;padding:18px 8px;color:white;text-align:center">
 
-<strong>MILIEU</strong><br>
-<span class="player">FÉLIX #6</span>
-<span class="player">ZAKARIA #8</span>
-<span class="player">ARAUJO #10</span><br><br>
-
-<strong>PISTONS</strong><br>
-<span class="player">SAKHO #7 (C)</span>
-<span class="player">RODRYGO #3</span><br><br>
-
-<strong>DÉFENSE</strong><br>
-<span class="player">FOFANA #4</span>
-<span class="player">DAVIS #2</span>
-<span class="player">KONATÉ #5</span><br><br>
-
-<strong>GARDIEN</strong><br>
-<span class="player">MENDY #1</span>
+<div style="border-bottom:2px solid #ffffff99;padding-bottom:12px">
+  <span class="player">#9 WALKER</span>
+  <span class="player">#11 KYLIAN</span>
 </div>
 
-<h2>🔄 LES 7 REMPLAÇANTS</h2>
+<div style="padding:18px 0;border-bottom:2px solid #ffffff99">
+  <span class="player">#7 SAKHO (C)</span>
+  <span class="player">#6 FÉLIX</span>
+  <span class="player">#8 ZAKARIA</span>
+  <span class="player">#10 ARAUJO</span>
+  <span class="player">#3 RODRYGO</span>
+</div>
+
+<div style="padding:18px 0;border-bottom:2px solid #ffffff99">
+  <span class="player">#4 FOFANA</span>
+  <span class="player">#2 DAVIS</span>
+  <span class="player">#5 KONATÉ</span>
+</div>
+
+<div style="padding-top:12px">
+  🧤 <span class="player">#1 MENDY</span>
+</div>
+
+</div>
+
+<h2>🔄 BANC DES REMPLAÇANTS</h2>
 <div class="team subs">
 #12 YANIS — GB<br>
 #13 AMADOU — MDC<br>
@@ -107,59 +40,5 @@ footer{text-align:center;color:#71809d;font-size:12px;padding:25px}
 #18 DASILVA — AD
 </div>
 
-<p>🔵 Bleu · 🩷 Rose · ⚫ Noir · Gris</p>
-<div class="status">11 titulaires + 7 remplaçants — SKH FC</div>
+<div class="status">SKH FC — 11 titulaires et 7 remplaçants</div>
 </section>
-
-<section id="match" class="panel">
-<h2>Match rapide</h2>
-<p>Prépare ton prochain match.</p>
-<label>Adversaire</label>
-<select id="opponent">
-<option>Équipe surprise</option>
-<option>Paris</option>
-<option>Madrid</option>
-<option>Londres</option>
-</select>
-<button onclick="document.getElementById('matchStatus').textContent='Match configuré contre '+document.getElementById('opponent').value">VALIDER LE MATCH</button>
-<div class="status" id="matchStatus"></div>
-</section>
-
-<section id="settings" class="panel">
-<h2>Paramètres</h2>
-<label>Caméra</label>
-<select id="camera"><option>TV</option><option>Rapprochée</option></select>
-<label>Commentaires</label>
-<select id="commentary"><option>Immersifs</option><option>Classiques</option></select>
-<button onclick="sauverOptions()">ENREGISTRER</button>
-<div class="status" id="settingsStatus"></div>
-</section>
-</main>
-
-<footer>SKH 🪄⚽️ — Prototype en développement</footer>
-
-<script>
-function ouvrir(id){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-function creer(type){
-let manager=type==='manager';
-let name=document.getElementById(manager?'managerName':'playerName').value.trim();
-let status=document.getElementById(type+'Status');
-if(!name){status.textContent='Entre un nom avant de continuer.';return;}
-let data=manager?
-{nom:name,club:document.getElementById('managerClub').value||'SKH FC'}:
-{nom:name,poste:document.getElementById('position').value};
-try{localStorage.setItem('skh_'+type,JSON.stringify(data));status.textContent='Profil sauvegardé sur cet appareil.';}
-catch(e){status.textContent='Profil créé.';}
-}
-function sauverOptions(){
-let data={camera:document.getElementById('camera').value,commentary:document.getElementById('commentary').value};
-try{localStorage.setItem('skh_options',JSON.stringify(data));document.getElementById('settingsStatus').textContent='Options enregistrées.';}
-catch(e){document.getElementById('settingsStatus').textContent='Options sélectionnées.';}
-}
-</script>
-</body>
-</html>
